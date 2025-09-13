@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning Management System</title>
+    <style>
+        .profile-pic-box {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #2d6cdf;
+            background: #e3eafc;
+        }
+        #profilePicInput {
+            margin-top: 0.5rem;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #6a8dff 0%, #e3eafc 100%);
+            overflow-x: hidden;
+            animation: gradientTransition 12s ease-in-out infinite alternate;
+        }
+        @keyframes gradientTransition {
+            0% {
+                background: linear-gradient(135deg, #6a8dff 0%, #e3eafc 100%);
+            }
+            33% {
+                background: linear-gradient(135deg, #4f8cff 0%, #b6cfff 100%);
+            }
+            66% {
+                background: linear-gradient(135deg, #2d6cdf 0%, #e3eafc 100%);
+            }
+            100% {
+                background: linear-gradient(135deg, #6a8dff 0%, #e3eafc 100%);
+            }
+        }
+        /* Animated background shapes */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            z-index: 0;
+            border-radius: 50%;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        body::before {
+            width: 500px;
+            height: 500px;
+            left: -150px;
+            top: -150px;
+            background: radial-gradient(circle, #2d6cdf 60%, #6a8dff 100%);
+            animation: float1 12s ease-in-out infinite alternate;
+        }
+        body::after {
+            width: 400px;
+            height: 400px;
+            right: -120px;
+            bottom: -120px;
+            background: radial-gradient(circle, #4f8cff 60%, #e3eafc 100%);
+            animation: float2 14s ease-in-out infinite alternate;
+        }
+        @keyframes float1 {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(60px) scale(1.1); }
+        }
+        @keyframes float2 {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-40px) scale(1.08); }
+        }
+        @keyframes bgTransition {
+            0% {
+                background: linear-gradient(120deg, #e3eafc 0%, #f4f6fa 100%);
+            }
+            50% {
+                background: linear-gradient(120deg, #c3d2f7 0%, #e3eafc 100%);
+            }
+            100% {
+                background: linear-gradient(120deg, #b6cfff 0%, #d6e6ff 100%);
+            }
+        }
+        header {
+            background: linear-gradient(90deg, #2d6cdf 60%, #4f8cff 100%);
+            color: #fff;
+            padding: 2rem 1rem 1.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px #0002;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+        }
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        main {
+            max-width: 950px;
+            margin: 2.5rem auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px #0002;
+            padding: 2.5rem 2rem;
+        }
+        section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e3eafc;
+        }
+        section:last-child {
+            border-bottom: none;
+        }
+        h2 {
+            color: #2d6cdf;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        form {
+            margin-top: 0.5rem;
+        }
+        label {
+            font-weight: 500;
+            color: #1a4fa0;
+        }
+        input[type="file"] {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #c3d2f7;
+            background: #f8faff;
+            font-size: 1rem;
+        }
+        button {
+            background: linear-gradient(90deg, #2d6cdf 60%, #4f8cff 100%);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.7rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 2px 8px #2d6cdf22;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #1a4fa0 60%, #2d6cdf 100%);
+            box-shadow: 0 4px 16px #2d6cdf33;
+        }
+        #file-info {
+            margin-top: 10px;
+            color: #1a4fa0;
+            font-size: 1rem;
+        }
+        #questions {
+            margin-top: 1.2rem;
+        }
+        #questions div {
+            background: #f8faff;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 4px #2d6cdf11;
+        }
+        #questions strong {
+            color: #2d6cdf;
+        }
+        textarea {
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #c3d2f7;
+            padding: 0.5rem;
+            font-size: 1rem;
+            background: #f8faff;
+            margin-top: 0.5rem;
+        }
+        .dashboard {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: linear-gradient(120deg, #f8faff 80%, #e3eafc 100%);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            flex: 1;
+            box-shadow: 0 2px 12px #2d6cdf11;
+            min-width: 220px;
+        }
+        .card h3 {
+            color: #1a4fa0;
+            margin-bottom: 0.7rem;
+        }
+        canvas#progressChart {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px #2d6cdf11;
+            margin-top: 0.5rem;
+            width: 100%;
+            max-width: 300px;
+            height: 150px;
+        }
+        #recommend-list {
+            margin-top: 1rem;
+            padding-left: 1.2rem;
+        }
+        #recommend-list li {
+            background: #e3eafc;
+            color: #1a4fa0;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            padding: 0.6rem 1rem;
+            font-size: 1rem;
+            box-shadow: 0 1px 4px #2d6cdf11;
+        }
+        @media (max-width: 700px) {
+            main {
+                padding: 1rem;
+            }
+            .dashboard {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Adaptive Learning Management System</h1>
+        <p>Your intelligent study companion</p>
+    </header>
+    <main>
+        <section id="profileHome" style="display:none; margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid #e3eafc;">
+            <div class="profile-pic-box">
+                <img id="homeProfilePic" class="profile-pic" src="https://ui-avatars.com/api/?name=User&background=e3eafc&color=2d6cdf" alt="Profile Picture">
+                <div>
+                    <h2 id="welcomeName">Welcome, User!</h2>
+                    <div id="profileSummary" style="font-size:1.1rem;color:#1a4fa0;margin-top:0.5rem;"></div>
+                    <button id="editProfileBtn" style="margin-top:1rem;">Edit Profile</button>
+                </div>
+            </div>
+        </section>
+        <section id="auth" style="margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid #e3eafc;">
+            <div id="loginBox">
+                <h2>Login</h2>
+                <form id="loginForm" style="max-width:400px;">
+                    <label for="loginEmail">Email:</label><br>
+                    <input type="email" id="loginEmail" name="loginEmail" placeholder="Enter your email" style="width:100%;margin-bottom:1rem;">
+                    <br>
+                    <label for="loginPassword">Password:</label><br>
+                    <input type="password" id="loginPassword" name="loginPassword" placeholder="Enter your password" style="width:100%;margin-bottom:1rem;">
+                    <br>
+                    <button type="submit">Login</button>
+                </form>
+                <div id="loginStatus" style="margin-top:10px;color:#1a4fa0;"></div>
+                <p style="margin-top:1rem;">Don't have an account? <a href="#" id="showRegister" style="color:#2d6cdf;text-decoration:underline;cursor:pointer;">Create New Account</a></p>
+            </div>
+            <div id="registerBox" style="display:none;">
+                <h2>Create New Account</h2>
+                <form id="registerForm" style="max-width:400px;">
+                    <label for="registerEmail">Email:</label><br>
+                    <input type="email" id="registerEmail" name="registerEmail" placeholder="Enter your email" style="width:100%;margin-bottom:1rem;">
+                    <br>
+                    <label for="registerPassword">Password:</label><br>
+                    <input type="password" id="registerPassword" name="registerPassword" placeholder="Enter your password" style="width:100%;margin-bottom:1rem;">
+                    <br>
+                    <label for="registerConfirm">Confirm Password:</label><br>
+                    <input type="password" id="registerConfirm" name="registerConfirm" placeholder="Confirm your password" style="width:100%;margin-bottom:1rem;">
+                    <br>
+                    <button type="submit">Create Account</button>
+                </form>
+                <div id="registerStatus" style="margin-top:10px;color:#1a4fa0;"></div>
+                <p style="margin-top:1rem;">Already have an account? <a href="#" id="showLogin" style="color:#2d6cdf;text-decoration:underline;cursor:pointer;">Login</a></p>
+            </div>
+            <div id="logoutBox" style="display:none;">
+                <h2>Welcome, <span id="userEmail"></span>!</h2>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </section>
+        <section id="profile" style="margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid #e3eafc;">
+            <h2>Profile</h2>
+            <div class="profile-pic-box">
+                <img id="profilePic" class="profile-pic" src="https://ui-avatars.com/api/?name=User&background=e3eafc&color=2d6cdf" alt="Profile Picture">
+                <div>
+                    <input type="file" id="profilePicInput" accept="image/*">
+                    <div style="font-size:0.95rem;color:#1a4fa0;">Upload profile picture</div>
+                </div>
+            </div>
+            <form id="profileForm" style="max-width:400px;">
+                <label for="name">Name:</label><br>
+                <input type="text" id="name" name="name" placeholder="Enter your name" style="width:100%;margin-bottom:1rem;">
+                <br>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" placeholder="Enter your email" style="width:100%;margin-bottom:1rem;">
+                <br>
+                <label for="preference">Study Preference:</label><br>
+                <select id="preference" name="preference" style="width:100%;margin-bottom:1rem;">
+                    <option value="">Select preference</option>
+                    <option value="Visual">Visual</option>
+                    <option value="Auditory">Auditory</option>
+                    <option value="Kinesthetic">Kinesthetic</option>
+                </select>
+                <br>
+                <button type="button" id="backToHomeBtn" style="margin-right:1rem;background:#e3eafc;color:#2d6cdf;">Back</button>
+                <button type="submit">Save Profile</button>
+            </form>
+            <div id="profileStatus" style="margin-top:10px;color:#1a4fa0;"></div>
+        </section>
+        <section id="upload">
+            <h2>Upload Educational Content</h2>
+            <form>
+                <label for="file">Select PDF or TXT file:</label><br>
+                <input type="file" id="file" name="file" accept=".pdf,.txt">
+                <button type="submit">Upload</button>
+            </form>
+            <div id="file-info" style="margin-top:10px;color:#1a4fa0;"></div>
+        </section>
+        <section id="assessment">
+            <h2>Automated Assessment Generation</h2>
+            <button>Generate Assessment</button>
+            <div id="questions">
+                <!-- Questions will appear here -->
+            </div>
+        </section>
+        <section id="analytics">
+            <h2>Performance Analytics & Progress Tracking</h2>
+            <div class="dashboard">
+                <div class="card">
+                    <h3>Score Overview</h3>
+                    <canvas id="progressChart" width="300" height="150"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Recent Activity</h3>
+                    <p>Recent assessments and scores.</p>
+                </div>
+            </div>
+        </section>
+        <section id="recommendations">
+            <h2>Personalized Study Recommendations</h2>
+            <ul id="recommend-list">
+                <li>Recommendations will be generated based on your learning patterns.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+<script>
+// Back button for profile edit
+document.getElementById('backToHomeBtn').addEventListener('click', function() {
+    showProfileHome({
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        preference: document.getElementById('preference').value
+    });
+});
+// Show/hide profile home and form
+function showProfileHome(profile) {
+    document.getElementById('profileHome').style.display = 'block';
+    document.getElementById('profile').style.display = 'none';
+    document.getElementById('welcomeName').textContent = `Welcome, ${profile.name || 'User'}!`;
+    document.getElementById('profileSummary').innerHTML = `<strong>Email:</strong> ${profile.email || ''}<br><strong>Preference:</strong> ${profile.preference || ''}`;
+    document.getElementById('homeProfilePic').src = document.getElementById('profilePic').src;
+}
+function showProfileForm() {
+    document.getElementById('profileHome').style.display = 'none';
+    document.getElementById('profile').style.display = 'block';
+}
+document.getElementById('editProfileBtn').addEventListener('click', function() {
+    showProfileForm();
+});
+// Profile picture upload and preview
+document.getElementById('profilePicInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+            document.getElementById('profilePic').src = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+// Simple login/logout logic
+let isLoggedIn = false;
+let loggedEmail = '';
+function updateAuthUI() {
+    const loginBox = document.getElementById('loginBox');
+    const registerBox = document.getElementById('registerBox');
+    const logoutBox = document.getElementById('logoutBox');
+    loginBox.style.display = (!isLoggedIn && !registerBox.classList.contains('show')) ? 'block' : 'none';
+    registerBox.style.display = (!isLoggedIn && registerBox.classList.contains('show')) ? 'block' : 'none';
+    logoutBox.style.display = isLoggedIn ? 'block' : 'none';
+    document.getElementById('userEmail').textContent = loggedEmail;
+    // Show profile home if logged in, else hide both
+    if (isLoggedIn) {
+        showProfileHome({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            preference: document.getElementById('preference').value
+        });
+    } else {
+        document.getElementById('profileHome').style.display = 'none';
+        document.getElementById('profile').style.display = 'none';
+    }
+    document.getElementById('upload').style.display = isLoggedIn ? 'block' : 'none';
+    document.getElementById('assessment').style.display = isLoggedIn ? 'block' : 'none';
+    document.getElementById('analytics').style.display = isLoggedIn ? 'block' : 'none';
+    document.getElementById('recommendations').style.display = isLoggedIn ? 'block' : 'none';
+}
+// Show register form
+document.getElementById('showRegister').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('registerBox').classList.add('show');
+    updateAuthUI();
+});
+// Show login form from register
+document.getElementById('showLogin').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('registerBox').classList.remove('show');
+    updateAuthUI();
+});
+// Register form logic
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('registerEmail').value;
+    const pwd = document.getElementById('registerPassword').value;
+    const confirm = document.getElementById('registerConfirm').value;
+    if (!email || !pwd || !confirm) {
+        document.getElementById('registerStatus').textContent = 'Please fill out all fields.';
+        return;
+    }
+    if (pwd !== confirm) {
+        document.getElementById('registerStatus').textContent = 'Passwords do not match.';
+        return;
+    }
+    // Simulate account creation
+    document.getElementById('registerStatus').textContent = 'Account created! You can now log in.';
+    setTimeout(() => {
+        document.getElementById('registerBox').classList.remove('show');
+        updateAuthUI();
+    }, 1200);
+});
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const pwd = document.getElementById('loginPassword').value;
+    if (!email || !pwd) {
+        document.getElementById('loginStatus').textContent = 'Please enter both email and password.';
+        return;
+    }
+    isLoggedIn = true;
+    loggedEmail = email;
+    document.getElementById('loginStatus').textContent = '';
+    updateAuthUI();
+});
+document.getElementById('logoutBtn').addEventListener('click', function() {
+    isLoggedIn = false;
+    loggedEmail = '';
+    updateAuthUI();
+});
+window.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('registerBox').classList.remove('show');
+    updateAuthUI();
+});
+// Profile form handler
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const pref = document.getElementById('preference').value;
+    let msg = '';
+    if (!name || !email || !pref) {
+        msg = 'Please fill out all profile fields.';
+        document.getElementById('profileStatus').textContent = msg;
+        return;
+    }
+    msg = `Profile saved! Name: ${name}, Email: ${email}, Preference: ${pref}`;
+    document.getElementById('profileStatus').textContent = msg;
+    showProfileHome({name, email, preference});
+});
+// File upload handler
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fileInput = document.getElementById('file');
+    const fileInfo = document.getElementById('file-info');
+    if (fileInput.files.length > 0) {
+        fileInfo.textContent = 'Uploaded: ' + fileInput.files[0].name;
+    } else {
+        fileInfo.textContent = 'No file selected.';
+    }
+});
+
+// Assessment generation
+document.querySelector('#assessment button').addEventListener('click', function() {
+    const questionsDiv = document.getElementById('questions');
+    const sampleQuestions = [
+        { type: 'mcq', q: 'What is the capital of France?', options: ['Paris', 'London', 'Berlin', 'Rome'] },
+        { type: 'short', q: 'Explain the process of photosynthesis.' },
+        { type: 'truefalse', q: 'The Earth is flat.', options: ['True', 'False'] }
+    ];
+    let html = '';
+    sampleQuestions.forEach((q, i) => {
+        html += `<div style='margin-bottom:1em;'><strong>Q${i+1}:</strong> ${q.q}<br>`;
+        if (q.type === 'mcq') {
+            q.options.forEach(opt => {
+                html += `<label><input type='radio' name='q${i}' value='${opt}'> ${opt}</label><br>`;
+            });
+        } else if (q.type === 'truefalse') {
+            q.options.forEach(opt => {
+                html += `<label><input type='radio' name='q${i}' value='${opt}'> ${opt}</label> `;
+            });
+        } else {
+            html += `<textarea rows='2' cols='40'></textarea>`;
+        }
+        html += '</div>';
+    });
+    questionsDiv.innerHTML = html;
+});
+
+// Simple progress chart
+window.onload = function() {
+    const canvas = document.getElementById('progressChart');
+    if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        // Example: Draw a bar chart for scores
+        const scores = [60, 75, 90, 80, 95];
+        const labels = ['Math', 'Science', 'English', 'History', 'Art'];
+        const barWidth = 40;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        scores.forEach((score, i) => {
+            ctx.fillStyle = '#2d6cdf';
+            ctx.fillRect(10 + i*barWidth*1.5, canvas.height - score, barWidth, score);
+            ctx.fillStyle = '#333';
+            ctx.fillText(labels[i], 10 + i*barWidth*1.5, canvas.height - 5);
+        });
+        ctx.fillStyle = '#333';
+        ctx.fillText('Scores', 10, 15);
+    }
+    // Recommendations
+    const recommendList = document.getElementById('recommend-list');
+    recommendList.innerHTML = '';
+    const recs = [
+        'Focus on Science for improvement.',
+        'Practice more Math problems.',
+        'Review English grammar topics.',
+        'Explore History documentaries.'
+    ];
+    recs.forEach(r => {
+        const li = document.createElement('li');
+        li.textContent = r;
+        recommendList.appendChild(li);
+    });
+};
+</script>
+</body>
+</html>
